@@ -1,0 +1,180 @@
+// src/lib/ingredientTranslations.ts
+
+export const INGREDIENT_TRANSLATIONS: Record<string, string> = {
+    // Мясо и птица
+    "chicken breast": "Куриная грудка",
+    "chicken thighs": "Куриные бедра",
+    "chicken": "Курица",
+    "beef": "Говядина",
+    "pork": "Свинина",
+    "turkey": "Индейка",
+    "minced meat": "Фарш",
+    "bacon": "Бекон",
+    "anchovy": "Анчоусы",
+
+    // Рыба и морепродукты
+    "salmon": "Лосось",
+    "tuna": "Тунец",
+    "cod": "Треска",
+    "shrimp": "Креветки",
+    "squid": "Кальмар",
+    "trout": "Форель",
+
+    // Молочные продукты и яйца
+    "eggs": "Яйца",
+    "egg": "Яйцо",
+    "milk": "Молоко",
+    "cream": "Сливки",
+    "heavy cream": "Жирные сливки",
+    "butter": "Сливочное масло",
+    "yogurt": "Йогурт",
+    "greek yogurt": "Греческий йогурт",
+    "kefir": "Кефир",
+    "hard cheese": "Твердый сыр",
+    "soft cheese": "Мягкий сыр",
+    "cheese": "Сыр",
+    "parmesan": "Пармезан",
+    "mozzarella": "Моцарелла",
+    "cottage cheese": "Творог",
+    "sour cream": "Сметана",
+
+    // Овощи, зелень и бобовые
+    "onion": "Лук",
+    "garlic": "Чеснок",
+    "carrot": "Морковь",
+    "potato": "Картофель",
+    "potatoes": "Картофель",
+    "tomatoes": "Помидоры",
+    "tomato": "Помидор",
+    "cucumbers": "Огурцы",
+    "cucumber": "Огурец",
+    "cabbage": "Капуста",
+    "broccoli": "Брокколи",
+    "spinach": "Шпинат",
+    "bell pepper": "Сладкий перец",
+    "zucchini": "Кабачки",
+    "eggplant": "Баклажаны",
+    "beet": "Свекла",
+    "beetroot": "Свекла",
+    "asparagus": "Спаржа",
+    "pea": "Горошек",
+    "peas": "Горошек",
+    "mushrooms": "Грибы",
+    "mushroom": "Гриб",
+    "greens": "Зелень",
+    "parsley": "Петрушка",
+    "dill": "Укроп",
+    "basil": "Базилик",
+    "caper": "Каперсы",
+    "capers": "Каперсы",
+    "cornichon": "Маринованные огурцы",
+    "gherkin": "Маринованные огурцы",
+    "rosemary": "Розмарин",
+    "cilantro": "Кинза",
+    "coriander": "Кориандр",
+    "thyme": "Тимьян",
+    "oregano": "Орегано",
+    "ginger": "Имбирь",
+    "leek": "Лук-порей",
+    "celery": "Сельдерей",
+    "avocado": "Авокадо",
+
+    // Фрукты и ягоды
+    "apples": "Яблоки",
+    "apple": "Яблоко",
+    "bananas": "Бананы",
+    "lemons": "Лимоны",
+    "lemon": "Лимон",
+    "oranges": "Апельсины",
+    "mixed berries": "Ягоды микс",
+    "strawberries": "Клубника",
+    "grapes": "Виноград",
+
+    // Крупы, мука, макароны и хлеб
+    "rice": "Рис",
+    "buckwheat": "Гречка",
+    "pasta": "Макароны",
+    "linguine": "Лингуине",
+    "spaghetti": "Спагетти",
+    "penne": "Пенне",
+    "oats": "Овсянка",
+    "millet": "Пшено",
+    "bulgur": "Булгур",
+    "noodles": "Лапша",
+    "quinoa": "Киноа",
+    "flour": "Мука",
+    "all-purpose flour": "Пшеничная мука",
+    "breadcrumbs": "Панировочные сухари",
+    "bread": "Хлеб",
+    "white bread": "Белый хлеб",
+    "rye bread": "Ржаной хлеб",
+    "corn tortillas": "Кукурузные тортильи",
+    "tortilla": "Тортилья",
+
+    // Масла и жиры
+    "olive oil": "Оливковое масло",
+    "vegetable oil": "Растительное масло",
+    "coconut oil": "Кокосовое масло",
+    "sesame oil": "Кунжутное масло",
+    "cooking spray": "Кулинарный спрей",
+
+    // Специи и приправы
+    "salt": "Соль",
+    "black pepper": "Черный перец",
+    "pepper": "Перец",
+    "paprika": "Паприка",
+    "smoked paprika": "Копченая паприка",
+    "curry powder": "Порошок карри",
+    "red curry paste": "Паста красного карри",
+    "poultry seasoning": "Приправа для птицы",
+    "cayenne": "Кайенский перец",
+    "cayenne pepper": "Кайенский перец",
+    "chili powder": "Молотый чили",
+    "pesto": "Песто",
+    "sugar": "Сахар",
+    "honey": "Мед",
+    "flaxseed": "Семена льна",
+    "nutritional yeast": "Пищевые дрожжи",
+    "pine nut": "Кедровые орехи",
+
+    // Соусы и уксусы
+    "fish sauce": "Рыбный соус",
+    "soy sauce": "Соевый соус",
+    "vinegar": "Уксус",
+    "white wine vinegar": "Белый винный уксус",
+    "balsamic vinegar": "Бальзамический уксус",
+    "mayonnaise": "Майонез",
+    "ketchup": "Кетчуп",
+    "mustard": "Горчица",
+    "dijon mustard": "Дижонская горчица",
+
+    // Жидкости и соки
+    "lime juice": "Сок лайма",
+    "lemon juice": "Лимонный сок",
+    "clam juice": "Бульон из моллюсков",
+    "white wine": "Белое вино",
+    "red wine": "Красное вино",
+    "chicken broth": "Куриный бульон",
+    "beef broth": "Говяжий бульон",
+    "vegetable broth": "Овощной бульон",
+    "veg broth": "Овощной бульон",
+    "water": "Вода",
+
+    // Орехи и бобовые
+    "walnuts": "Грецкие орехи",
+    "almonds": "Миндаль",
+    "peanuts": "Арахис",
+    "lentils": "Чечевица",
+    "beans": "Фасоль",
+    "chickpeas": "Нут",
+};
+
+export function translateIngredient(enName: string): string {
+    const lowerName = enName.toLowerCase().trim();
+
+    if (INGREDIENT_TRANSLATIONS[lowerName]) {
+        return INGREDIENT_TRANSLATIONS[lowerName];
+    }
+
+    return lowerName.charAt(0).toUpperCase() + lowerName.slice(1);
+}

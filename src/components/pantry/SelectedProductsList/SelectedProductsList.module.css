@@ -1,0 +1,104 @@
+/* src/components/pantry/SelectedProductsList/SelectedProductsList.module.css */
+
+.container {
+    margin-top: var(--spacing-lg);
+    padding-top: var(--spacing-lg);
+    border-top: 1px solid var(--border);
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-md);
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+}
+
+.count {
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.actions {
+    display: flex;
+    gap: var(--spacing-md);
+    align-items: center;
+}
+
+.findBtn {
+    padding: 0.5rem 1rem;
+    background-color: var(--accent);
+    color: white;
+    border: none;
+    border-radius: var(--radius-md);
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.findBtn:hover {
+    background-color: var(--accent-hover);
+}
+
+.clearBtn {
+    color: var(--error);
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: opacity 0.2s;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.clearBtn:hover {
+    opacity: 0.8;
+}
+
+.tagsContainer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+}
+
+.tag {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    padding: 0.4rem 0.8rem;
+    background-color: var(--bg-tertiary);
+    border: 1px solid var(--accent);
+    border-radius: var(--radius-full);
+    color: var(--accent-light);
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.tagName {
+    line-height: 1;
+}
+
+.tagRemove {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background-color: transparent;
+    color: var(--text-muted);
+    font-size: 1.2rem;
+    line-height: 1;
+    transition: all 0.2s;
+    padding: 0;
+    margin-left: 4px;
+    border: none;
+    cursor: pointer;
+}
+
+.tagRemove:hover {
+    background-color: var(--accent);
+    color: white;
+}

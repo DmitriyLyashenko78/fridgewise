@@ -1,0 +1,67 @@
+/* src/components/recipe/RecipeCardSkeleton.module.css */
+
+.skeleton {
+    background-color: var(--bg-secondary);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+}
+
+.imagePlaceholder {
+    width: 100%;
+    height: 200px;
+    background-color: var(--bg-tertiary);
+    animation: pulse 1.5s infinite ease-in-out;
+}
+
+.content {
+    padding: var(--spacing-md);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.titlePlaceholder {
+    height: 24px;
+    width: 70%;
+    background-color: var(--bg-tertiary);
+    border-radius: var(--radius-sm);
+    animation: pulse 1.5s infinite ease-in-out;
+}
+
+.metaPlaceholder {
+    display: flex;
+    gap: var(--spacing-sm);
+}
+
+.metaItem {
+    height: 16px;
+    width: 60px;
+    background-color: var(--bg-tertiary);
+    border-radius: var(--radius-sm);
+    animation: pulse 1.5s infinite ease-in-out;
+}
+
+.textPlaceholder {
+    height: 14px;
+    width: 100%;
+    background-color: var(--bg-tertiary);
+    border-radius: var(--radius-sm);
+    animation: pulse 1.5s infinite ease-in-out;
+}
+
+.textPlaceholderShort {
+    height: 14px;
+    width: 50%;
+    background-color: var(--bg-tertiary);
+    border-radius: var(--radius-sm);
+    animation: pulse 1.5s infinite ease-in-out;
+}
+
+@keyframes pulse {
+    0% { opacity: 0.6; }
+    50% { opacity: 1; }
+    100% { opacity: 0.6; }
+}

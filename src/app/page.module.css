@@ -1,0 +1,334 @@
+/* src/app/page.module.css */
+
+.container {
+    min-height: 100vh;
+    padding: var(--spacing-xl);
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* --- ШАПКА --- */
+.header {
+    margin-bottom: var(--spacing-xl);
+}
+
+.headerGrid {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: start;
+    gap: var(--spacing-lg);
+}
+
+.headerCenter {
+    grid-column: 2;
+    text-align: center;
+}
+
+.headerRight {
+    grid-column: 3;
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-start;
+    padding-top: 4px;
+}
+
+.title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--accent, #f97316);
+    margin: 0 0 var(--spacing-sm) 0;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+
+.subtitle {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+.favoritesBtn {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    padding: 0.625rem 1.25rem;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+}
+
+.favoritesBtn:hover {
+    background-color: var(--bg-tertiary);
+    border-color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.favoritesIcon {
+    font-size: 1.1rem;
+}
+
+/* --- БЫСТРЫЕ ФИЛЬТРЫ --- */
+.quickFiltersContainer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm, 8px);
+    margin-bottom: var(--spacing-xl, 24px);
+    padding: var(--spacing-md, 16px);
+    background-color: var(--bg-secondary, #f9fafb);
+    border-radius: var(--radius-lg, 12px);
+    border: 1px solid var(--border, #e5e7eb);
+}
+
+.filterChip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    background-color: #334155;
+    border: 1px solid var(--border, #e5e7eb);
+    border-radius: var(--radius-full, 9999px);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-primary, #111827);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.filterChip:hover {
+    border-color: var(--accent, #f97316);
+    color: var(--accent, #f97316);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(249, 115, 22, 0.15);
+}
+
+.filterChipActive {
+    background-color: var(--accent, #f97316);
+    border-color: var(--accent, #f97316);
+    color: white;
+    font-weight: 600;
+}
+
+.filterChipActive:hover {
+    background-color: #ea580c;
+    border-color: #ea580c;
+    color: white;
+}
+
+.filterIcon {
+    font-size: 1.1rem;
+}
+
+.resetFilterBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 16px;
+    background-color: transparent;
+    border: 1px dashed var(--error, #ef4444);
+    border-radius: var(--radius-full, 9999px);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--error, #ef4444);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-left: auto;
+}
+
+.resetFilterBtn:hover {
+    background-color: rgba(239, 68, 68, 0.1);
+}
+
+/* --- ОСНОВНЫЕ СЕКЦИИ --- */
+.selectorSection {
+    background-color: var(--bg-secondary);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-lg);
+    margin-bottom: var(--spacing-xl);
+    border: 1px solid var(--border);
+}
+
+.recipesSection {
+    margin-top: var(--spacing-xl);
+}
+
+.sectionTitle {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: var(--spacing-lg);
+    color: var(--text-primary);
+}
+
+.recipesGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: var(--spacing-lg);
+}
+
+.filtersContainer {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-lg);
+    margin-top: var(--spacing-lg);
+    padding-top: var(--spacing-lg);
+    border-top: 1px solid var(--border);
+}
+
+/* --- ПРЕДУПРЕЖДЕНИЕ О КОНФЛИКТЕ --- */
+.conflictWarning {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm, 8px);
+    padding: 12px 16px;
+    background-color: rgba(59, 130, 246, 0.1);
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    border-left: 4px solid #3b82f6;
+    border-radius: var(--radius-md, 8px);
+    margin-bottom: var(--spacing-lg, 16px);
+    color: var(--text-primary, #1e3a8a);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.warningIcon {
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+/* --- СОСТОЯНИЯ ОШИБОК И ПУСТОТЫ --- */
+.apiErrorBanner {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-md, 16px);
+    padding: 20px 24px;
+    background-color: rgba(245, 158, 11, 0.1);
+    border: 1px solid rgba(245, 158, 11, 0.4);
+    border-left: 4px solid #f59e0b;
+    border-radius: var(--radius-lg, 12px);
+    margin-bottom: var(--spacing-lg, 24px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.errorIcon {
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.errorContent {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+}
+
+.errorTitle {
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--text-primary, #111827);
+}
+
+.errorText {
+    margin: 0;
+    font-size: 1rem;
+    color: var(--text-secondary, #4b5563);
+    line-height: 1.6;
+    font-weight: 500;
+}
+
+.emptyState {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-xl);
+    text-align: center;
+    color: var(--text-secondary);
+    background-color: var(--bg-secondary);
+    border-radius: var(--radius-lg);
+    border: 1px dashed var(--border);
+}
+
+.emptyIcon {
+    font-size: 3rem;
+    margin-bottom: var(--spacing-md);
+    opacity: 0.5;
+}
+
+.emptyState p {
+    margin: 0;
+    font-size: 1rem;
+    max-width: 400px;
+}
+
+/* --- АДАПТИВ --- */
+@media (max-width: 768px) {
+    .container {
+        padding: var(--spacing-md);
+    }
+
+    .headerGrid {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-md);
+        text-align: center;
+    }
+
+    .headerCenter {
+        grid-column: 1;
+        order: 1;
+    }
+
+    .headerRight {
+        grid-column: 1;
+        order: 2;
+        justify-content: center;
+    }
+
+    .title {
+        font-size: 2rem;
+    }
+
+    .favoritesBtn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .filtersContainer {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .quickFiltersContainer {
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        padding-bottom: 12px;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .quickFiltersContainer::-webkit-scrollbar {
+        height: 4px;
+    }
+
+    .quickFiltersContainer::-webkit-scrollbar-thumb {
+        background-color: var(--border, #e5e7eb);
+        border-radius: 2px;
+    }
+
+    .resetFilterBtn {
+        margin-left: 0;
+        flex-shrink: 0;
+    }
+}
