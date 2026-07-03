@@ -22,10 +22,9 @@ const QUICK_FILTERS = [
     { id: 'vegetarian', label: 'Вегетарианское', icon: '🥗', health: 'vegetarian' },
     { id: 'high-protein', label: 'Много белка', icon: '💪', diet: 'high-protein' },
     { id: 'gluten-free', label: 'Без глютена', icon: '🌾', health: 'gluten-free' },
-    { id: 'italian', label: 'Итальянская', icon: '🇮🇹', cuisineType: 'italian' },
-    { id: 'mexican', label: 'Мексиканская', icon: '🌮', cuisineType: 'mexican' },
+    { id: 'sugar-conscious', label: 'Без добавленного сахара', icon: '🍬', health: 'sugar-conscious' },
+    { id: 'spicy', label: 'Острое', icon: '🌶️', ingredientQuery: 'spicy' },
     { id: 'soup', label: 'Супы', icon: '🍲', dishType: 'soup' },
-    { id: 'breakfast', label: 'Завтраки', icon: '🍳', mealType: 'breakfast' },
 ];
 
 export default function HomePage() {
@@ -52,7 +51,7 @@ export default function HomePage() {
     // 2. Клик по кнопке "Очистить всё" — сбрасывает ВСЁ: и кладовую, и фильтр
     const handleClearAll = () => {
         dispatch(clearAllProducts());
-        dispatch(setDietaryFilter(null)); // ← исправление бага
+        dispatch(setDietaryFilter(null));
     };
 
     // 3. Клик по кнопке "Найти рецепты"
@@ -73,9 +72,12 @@ export default function HomePage() {
             if (filter) {
                 if (filter.health) searchParams.health = filter.health;
                 if (filter.diet) searchParams.diet = filter.diet;
-                if (filter.cuisineType) searchParams.cuisineType = filter.cuisineType;
                 if (filter.dishType) searchParams.dishType = filter.dishType;
-                if (filter.mealType) searchParams.mealType = filter.mealType;
+                if (filter.ingredientQuery) {
+                    searchParams.ingredientQuery = searchParams.ingredientQuery
+                        ? `${searchParams.ingredientQuery},${filter.ingredientQuery}`
+                        : filter.ingredientQuery;
+                }
             }
         }
 

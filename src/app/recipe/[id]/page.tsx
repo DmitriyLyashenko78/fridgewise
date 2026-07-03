@@ -1,22 +1,27 @@
-// src/app/recipe/[id]/page.tsx
+
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useCallback } from 'react';
 import { useParams, useRouter } from 'next/navigation';
+import Image from 'next/image';
 import { useAppSelector, useAppDispatch } from '@/lib/hooks/hooks';
 import { loadCurrentRecipe } from '@/features/pantry/pantrySlice';
 import { ingredientMatches } from '@/lib/ingredientParser';
 import { translateCuisine, translateDishType, translateDiet } from '@/lib/labelTranslations';
 import { FavoriteButton } from '@/components/ui/favoriteButton/FavoriteButton';
+import { IngredientItem } from '@/components/IngredientItem/IngredientItem';
+import { StatItem } from '@/components/statItem/StatItem';
+import { InstructionsSection } from '@/components/instructionsSection/InstructionsSection';
+import { Recipe } from '@/types/recipe';
 import styles from './page.module.css';
+import {useRecipeStats} from "@/lib/hooks/useRecipeStats";
 
 export default function RecipePage() {
-    // ВСЕ ХУКИ В САМОМ НАЧАЛЕ!
     const params = useParams();
     const router = useRouter();
     const dispatch = useAppDispatch();
 
-    const recipe = useAppSelector((state) => state.pantry.currentRecipe);
+    const recipe = useAppSelector((state) => state.pantry.currentRecipe) as Recipe | null;
     const selectedProducts = useAppSelector((state) => state.pantry.selectedProducts);
 
     const urlId = decodeURIComponent(params.id as string);
@@ -25,22 +30,18 @@ export default function RecipePage() {
         dispatch(loadCurrentRecipe());
     }, [dispatch]);
 
-    const isValidRecipe = recipe && recipe.id === urlId;
+    const isIngredientInPantry = useCallback(
+        (ingredientEnName: string) => {
+            return selectedProducts.some((product) =>
+                ingredientMatches(ingredientEnName, product.enName)
+            );
+        },
+        [selectedProducts]
+    );
 
-    const isIngredientInPantry = (ingredientEnName: string) => {
-        return selectedProducts.some((product) =>
-            ingredientMatches(ingredientEnName, product.enName)
-        );
-    };
+    const stats = useRecipeStats(recipe);
 
-    const totalIngredients = recipe?.ingredients.length || 0;
-    const inPantryCount = recipe?.ingredients.filter((i) =>
-        isIngredientInPantry(i.enName || i.name)
-    ).length || 0;
-    const missingCount = totalIngredients - inPantryCount;
-
-    // ТЕПЕРЬ УСЛОВНЫЕ RETURN ПОСЛЕ ВСЕХ ХУКОВ
-    if (!isValidRecipe) {
+    if (!recipe || recipe.id !== urlId) {
         return (
             <div className={styles.error}>
                 <h2>Рецепт не найден</h2>
@@ -59,7 +60,15 @@ export default function RecipePage() {
             </button>
 
             <div className={styles.header}>
-                <img src={recipe.image} alt={recipe.title} className={styles.image} />
+                <Image
+                    src={recipe.image}
+                    alt={recipe.title}
+                    width={600}
+                    height={400}
+                    className={styles.image}
+                    priority
+                    unoptimized
+                />
                 <div className={styles.headerContent}>
                     <h1 className={styles.title}>{recipe.title}</h1>
 
@@ -97,22 +106,15 @@ export default function RecipePage() {
                         </div>
                     </div>
 
-                    <div className={styles.pantryStats}>
-                        <div className={styles.statItem}>
-                            <span className={styles.statNumber}>{inPantryCount}</span>
-                            <span className={styles.statLabel}>есть в кладовой</span>
+                    {stats && (
+                        <div className={styles.pantryStats}>
+                            <StatItem number={stats.inPantry} label="есть в кладовой" />
+                            <div className={styles.statDivider} />
+                            <StatItem number={stats.missing} label="нужно купить" />
+                            <div className={styles.statDivider} />
+                            <StatItem number={stats.total} label="всего ингредиентов" />
                         </div>
-                        <div className={styles.statDivider} />
-                        <div className={styles.statItem}>
-                            <span className={styles.statNumber}>{missingCount}</span>
-                            <span className={styles.statLabel}>нужно купить</span>
-                        </div>
-                        <div className={styles.statDivider} />
-                        <div className={styles.statItem}>
-                            <span className={styles.statNumber}>{totalIngredients}</span>
-                            <span className={styles.statLabel}>всего ингредиентов</span>
-                        </div>
-                    </div>
+                    )}
 
                     {recipe.dietLabels && recipe.dietLabels.length > 0 && (
                         <div className={styles.tagsRow}>
@@ -133,40 +135,18 @@ export default function RecipePage() {
                         {recipe.ingredients.map((ingredient) => {
                             const isInPantry = isIngredientInPantry(ingredient.enName || ingredient.name);
                             return (
-                                <li
+                                <IngredientItem
                                     key={ingredient.id}
-                                    className={`${styles.ingredientItem} ${isInPantry ? styles.inPantry : styles.notInPantry}`}
-                                >
-                                    <span className={styles.ingredientIcon}>{isInPantry ? '✓' : '🛒'}</span>
-                                    <span className={styles.ingredientName}>{ingredient.name}</span>
-                                </li>
+                                    id={ingredient.id}
+                                    name={ingredient.name}
+                                    isInPantry={isInPantry}
+                                />
                             );
                         })}
                     </ul>
                 </section>
 
-                <section className={styles.instructionsSection}>
-                    <h2 className={styles.sectionTitle}>Приготовление</h2>
-                    {recipe.url ? (
-                        <div className={styles.instructionsContent}>
-                            <p className={styles.instructionsText}>
-                                Подробные пошаговые инструкции доступны на сайте автора рецепта.
-                                Там вы найдёте все секреты приготовления, фото и советы от шефа.
-                            </p>
-                            <a href={recipe.url} target="_blank" rel="noopener noreferrer" className={styles.externalLink}>
-                                <span>Открыть полный рецепт с инструкциями</span>
-                                <span className={styles.linkArrow}>→</span>
-                            </a>
-                            <p className={styles.instructionsNote}>
-                                💡 Ссылка откроется в новой вкладке. Вы вернётесь к нам, когда закроете её.
-                            </p>
-                        </div>
-                    ) : (
-                        <div className={styles.instructionsContent}>
-                            <p className={styles.instructionsText}>К сожалению, инструкции для этого рецепта недоступны.</p>
-                        </div>
-                    )}
-                </section>
+                <InstructionsSection url={recipe.url} />
             </div>
         </div>
     );

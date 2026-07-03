@@ -4,6 +4,12 @@ import { edamamBaseQuery } from '@/lib/api';
 import { extractAndTranslateIngredient } from '@/lib/ingredientParser';
 import type { Recipe, SearchFilters } from '@/types/recipe';
 
+interface EdamamNutrient {
+    label: string;
+    quantity: number;
+    unit: string;
+}
+
 interface EdamamHit {
     recipe: {
         uri: string;
@@ -18,6 +24,12 @@ interface EdamamHit {
         dishType?: string[];
         dietLabels?: string[];
         healthLabels?: string[];
+        totalNutrients?: {
+            PROCNT?: EdamamNutrient; // Белки
+            FAT?: EdamamNutrient;    // Жиры
+            CHOCDF?: EdamamNutrient; // Углеводы
+            SUGAR?: EdamamNutrient & { added?: number }; // Сахар
+        };
     };
 }
 
@@ -42,53 +54,60 @@ export const recipesApi = createApi({
                     params.time = `0-${filters.maxTime}`;
                 }
 
-                // 👇 ДОБАВЛЕНО: Строгие параметры фильтрации Edamam
+                // Строгие параметры фильтрации Edamam
                 if (filters.health) params.health = filters.health;
                 if (filters.diet) params.diet = filters.diet;
                 if (filters.cuisineType) params.cuisineType = filters.cuisineType;
                 if (filters.dishType) params.dishType = filters.dishType;
                 if (filters.mealType) params.mealType = filters.mealType;
 
-                console.log('🔍 Отправляем запрос к Edamam с параметрами:', params); // Для отладки лимитов
-
                 return { url: '', params };
             },
 
             transformResponse: (response: EdamamResponse) => {
-                return response.hits.map((hit) => {
-                    const servings = hit.recipe.yield || 2;
+                return response.hits
+                    // 👇 ПОСТ-ФИЛЬТРАЦИЯ: убираем рецепты с добавленным сахаром > 5г на порцию
+                    .filter((hit) => {
+                        const addedSugar = hit.recipe.totalNutrients?.SUGAR?.added ?? 0;
+                        const servings = hit.recipe.yield || 2;
+                        const addedSugarPerServing = addedSugar / servings;
+                        return addedSugarPerServing <= 5;
+                    })
+                    .map((hit) => {
+                        const servings = hit.recipe.yield || 2;
+                        const nutrients = hit.recipe.totalNutrients || {};
 
-                    return {
-                        id: hit.recipe.uri,
-                        title: hit.recipe.label,
-                        image: hit.recipe.image,
-                        readyInMinutes: hit.recipe.totalTime || 30,
-                        servings: servings,
-                        summary: '',
-                        ingredients: hit.recipe.ingredientLines.map((line, index) => {
-                            const parsed = extractAndTranslateIngredient(line);
-                            return {
-                                id: `ing-${index}`,
-                                name: parsed.name,
-                                enName: parsed.enName,
-                                amount: 1,
-                                unit: 'шт',
-                            };
-                        }),
-                        nutrition: {
-                            calories: Math.round(hit.recipe.calories / servings),
-                            protein: 0,
-                            fat: 0,
-                            carbs: 0,
-                        },
-                        // 👇 Новые поля
-                        url: hit.recipe.url,
-                        cuisineType: hit.recipe.cuisineType,
-                        dishType: hit.recipe.dishType,
-                        dietLabels: hit.recipe.dietLabels,
-                        healthLabels: hit.recipe.healthLabels,
-                    };
-                });
+                        return {
+                            id: hit.recipe.uri,
+                            title: hit.recipe.label,
+                            image: hit.recipe.image,
+                            readyInMinutes: hit.recipe.totalTime || 30,
+                            servings: servings,
+                            summary: '',
+                            ingredients: hit.recipe.ingredientLines.map((line, index) => {
+                                const parsed = extractAndTranslateIngredient(line);
+                                return {
+                                    id: `ing-${index}`,
+                                    name: parsed.name,
+                                    enName: parsed.enName,
+                                    amount: 1,
+                                    unit: 'шт',
+                                };
+                            }),
+                            // 👇 Реальные нутриенты на порцию
+                            nutrition: {
+                                calories: Math.round((hit.recipe.calories || 0) / servings),
+                                protein: Math.round((nutrients.PROCNT?.quantity || 0) / servings),
+                                fat: Math.round((nutrients.FAT?.quantity || 0) / servings),
+                                carbs: Math.round((nutrients.CHOCDF?.quantity || 0) / servings),
+                            },
+                            url: hit.recipe.url,
+                            cuisineType: hit.recipe.cuisineType,
+                            dishType: hit.recipe.dishType,
+                            dietLabels: hit.recipe.dietLabels,
+                            healthLabels: hit.recipe.healthLabels,
+                        };
+                    });
             },
         }),
     }),

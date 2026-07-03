@@ -25,12 +25,11 @@ export interface Recipe {
     ingredients: Ingredient[];
     nutrition: Nutrition;
     equipment?: string[];
-    // Новые поля от Edamam
-    url?: string;              // Ссылка на оригинальный рецепт
-    cuisineType?: string[];    // Тип кухни
-    dishType?: string[];       // Тип блюда
-    dietLabels?: string[];     // Диеты
-    healthLabels?: string[];   // Особенности
+    url?: string;
+    cuisineType?: string[];
+    dishType?: string[];
+    dietLabels?: string[];
+    healthLabels?: string[];
 }
 
 export interface SearchFilters {
